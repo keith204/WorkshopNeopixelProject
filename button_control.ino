@@ -17,8 +17,8 @@
 #include <Adafruit_NeoPixel.h>
 
 // NeoPixel configuration
-#define LED_PIN     6    // Data pin connected to NeoPixel strip
-#define LED_COUNT   12   // Number of LEDs in your strip
+#define LED_PIN     8    // Data pin connected to NeoPixel strip
+#define LED_COUNT   100  // Number of LEDs in your strip (300 pixels = 100 effective)
 #define BRIGHTNESS  50   // Brightness (0-255)
 
 // Button configuration

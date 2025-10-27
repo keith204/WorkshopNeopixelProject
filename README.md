@@ -9,17 +9,17 @@ This project contains various NeoPixel examples designed for educational worksho
 ## Hardware Components
 
 - **Arduino Uno** (or compatible)
-- **NeoPixel LED Strip** (WS2812B)
+- **NeoPixel LED Strip** (WS2812B, 12V, 300 pixels = 100 effective)
 - **Resistor** (470Ω) - for data line protection
 - **Capacitor** (1000µF) - for power smoothing
-- **Power Supply** (5V 2A+ recommended)
+- **Power Supply** (12V 5A+ recommended for 300-pixel strand)
 - **Breadboard and jumper wires**
 
 ## Pin Connections
 
 ```
-Arduino Pin 6 → NeoPixel Data Input
-Arduino 5V → NeoPixel VCC
+Arduino Pin 8 → NeoPixel Data Input
+12V Power Supply → NeoPixel VCC
 Arduino GND → NeoPixel GND
 ```
 
@@ -85,6 +85,7 @@ Arduino GND → NeoPixel GND
 - **Small strips (1-10 LEDs)**: Arduino 5V pin sufficient
 - **Medium strips (10-50 LEDs)**: External 5V 2A supply
 - **Large strips (50+ LEDs)**: External 5V 5A+ supply
+- **12V strips (300 pixels)**: External 12V 5A+ supply (100 effective pixels)
 
 ## Future Enhancements
 
