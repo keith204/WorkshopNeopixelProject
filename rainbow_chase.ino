@@ -40,26 +40,26 @@ void setup() {
 
 void loop() {
   // Rainbow chase effect
-  rainbowChase(50);  // 50ms delay between steps
+  rainbowChase(10);  // 10ms delay between steps
   
   // Reverse rainbow chase
-  rainbowChaseReverse(50);
+  rainbowChaseReverse(10);
   
   // Faster rainbow chase
-  rainbowChase(25);
+  rainbowChase(5);
   
   // Slower rainbow chase
-  rainbowChase(100);
+  rainbowChase(20);
 }
 
 // Rainbow chase moving forward
 void rainbowChase(int wait) {
   Serial.println("🌈 Rainbow chase forward!");
   
-  for(int j = 0; j < 256; j++) {  // Complete rainbow cycle
+  for(long firstPixelHue = 0; firstPixelHue < 65536; firstPixelHue += 256) {
     for(int i = 0; i < strip.numPixels(); i++) {
-      int hue = (i * 256 / strip.numPixels()) + j;
-      strip.setPixelColor(i, strip.gamma32(strip.ColorHSV(hue)));
+      int pixelHue = firstPixelHue + (i * 65536L / strip.numPixels());
+      strip.setPixelColor(i, strip.gamma32(strip.ColorHSV(pixelHue)));
     }
     strip.show();
     delay(wait);
@@ -70,10 +70,10 @@ void rainbowChase(int wait) {
 void rainbowChaseReverse(int wait) {
   Serial.println("🌈 Rainbow chase backward!");
   
-  for(int j = 255; j >= 0; j--) {  // Complete rainbow cycle (reverse)
+  for(long firstPixelHue = 65536; firstPixelHue > 0; firstPixelHue -= 256) {
     for(int i = 0; i < strip.numPixels(); i++) {
-      int hue = (i * 256 / strip.numPixels()) + j;
-      strip.setPixelColor(i, strip.gamma32(strip.ColorHSV(hue)));
+      int pixelHue = firstPixelHue + (i * 65536L / strip.numPixels());
+      strip.setPixelColor(i, strip.gamma32(strip.ColorHSV(pixelHue)));
     }
     strip.show();
     delay(wait);
